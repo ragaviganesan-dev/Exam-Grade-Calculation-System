@@ -1,0 +1,110 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+
+class ExamSystem {
+private:
+    string studentName;
+    int rollNo;
+    int marks[10];  
+    int numSubjects;
+    int total;
+    double average;
+    char grade;
+
+public:
+    
+    ExamSystem(string name = "", int roll = 0, int subjects = 0) {
+        studentName = name;
+        rollNo = roll;
+        numSubjects = subjects;
+        total = 0;
+        average = 0.0;
+        grade = 'F';
+    }
+
+    
+    void inputMarks() {
+        cout << "Enter marks for " << numSubjects << " subjects:\n";
+        for (int i = 0; i < numSubjects; i++) {
+            cout << "Subject " << i + 1 << ": ";
+            cin >> marks[i];
+        }
+    }
+
+    
+    void calculate() {
+        total = 0;
+        for (int i = 0; i < numSubjects; i++) {
+            total += marks[i];
+        }
+        average = (double)total / numSubjects;
+
+        if (average >= 90) grade = 'A';
+        else if (average >= 75) grade = 'B';
+        else if (average >= 60) grade = 'C';
+        else if (average >= 50) grade = 'D';
+        else grade = 'F';
+    }
+
+    
+    void displayResult() {
+        cout << "\n--- Result for " << studentName << " (Roll No: " << rollNo << ") ---\n";
+        cout << "Total Marks: " << total << endl;
+        cout << "Average: " << fixed << setprecision(2) << average << endl;
+        cout << "Grade: " << grade << endl;
+    }
+
+    
+    void displaySummary() {
+        cout << setw(10) << rollNo 
+             << setw(15) << studentName 
+             << setw(10) << total 
+             << setw(10) << fixed << setprecision(2) << average 
+             << setw(8) << grade << endl;
+    }
+};
+
+int main() {
+    int numStudents, numSubjects;
+
+    cout << "Enter number of students: ";
+    cin >> numStudents;
+    cout << "Enter number of subjects: ";
+    cin >> numSubjects;
+
+    ExamSystem students[50]; 
+
+
+    for (int i = 0; i < numStudents; i++) {
+        string name;
+        int roll;
+        cout << "\nEnter name of student " << i + 1 << ": ";
+        cin >> name;
+        cout << "Enter roll number: ";
+        cin >> roll;
+
+        students[i] = ExamSystem(name, roll, numSubjects);
+        students[i].inputMarks();
+        students[i].calculate();
+        students[i].displayResult();
+    }
+
+    
+    cout << "\n\n*** Final Report ***\n";
+    cout << setw(10) << "Roll No" 
+         << setw(15) << "Name" 
+         << setw(10) << "Total" 
+         << setw(10) << "Average" 
+         << setw(8) << "Grade" << endl;
+
+    for (int i = 0; i < numStudents; i++) {
+        students[i].displaySummary();
+    }
+
+    return 0;
+}
+
+
